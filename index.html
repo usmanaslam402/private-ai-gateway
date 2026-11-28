@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private AI Gateway | Usman Aslam</title><meta name="description" content="Gateway for self-hosted language models: API keys, per-key rate limits, load balancing and automatic failover.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{background:#131723;color:#e6e9f2;font:16px/1.7 Poppins,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#4f9dff;text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:22px 20px}
+.top b{font-weight:800;letter-spacing:1px;color:#fff}
+.hero{max-width:980px;margin:10px auto 0;padding:0 20px}
+h1{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.2;color:#fff;margin:6px 0 12px}
+.lead{color:#aab2c8;font-size:1.08rem;max-width:760px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tags span{font-size:.78rem;padding:3px 12px;border-radius:999px;background:rgba(79,157,255,.14);border:1px solid #2a3350}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 26px}.btns a{padding:10px 20px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid #2a3350;color:#e6e9f2}
+.btns a.p{background:linear-gradient(90deg,#4f9dff,#8b5cf6);border:0;color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:980px;margin:0 auto;padding:0 20px}
+.gal img{width:100%;border-radius:14px;border:1px solid #2a3350;display:block;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+main{max-width:980px;margin:34px auto;padding:0 20px;display:grid;grid-template-columns:2fr 1fr;gap:34px}
+section h2{font-size:1.25rem;color:#fff;margin:26px 0 8px}section h2:first-child{margin-top:0}
+p,ul,ol,pre{margin:0 0 14px;color:#c4cadb}ul,ol{padding-left:22px}
+code{background:#1d2335;padding:1px 6px;border-radius:6px;font-size:.88em;color:#a5d6ff}
+pre{background:#0d1117;border:1px solid #2a3140;border-radius:12px;padding:14px 16px;overflow:auto;font-size:.88rem;color:#e6e9f2}
+aside .box{background:#1b2133;border:1px solid #2a3350;border-radius:16px;padding:18px 20px;margin-bottom:16px}
+aside h3{font-size:.8rem;letter-spacing:1.2px;text-transform:uppercase;color:#8b93ab;margin-bottom:8px}
+.big{font-size:1.6rem;font-weight:800;color:#3fb950}
+footer{text-align:center;padding:28px;border-top:1px solid #2a3350;color:#8b93ab;font-size:.88rem}
+@media(max-width:760px){main{grid-template-columns:1fr}}</style></head><body>
+<div class="top"><b>USMAN ASLAM</b><a href="https://usmanaslam402.github.io/#projects">&larr; All projects</a></div>
+<header class="hero"><h1>Private AI Gateway</h1><p class="lead">Gateway for self-hosted language models: API keys, per-key rate limits, load balancing and automatic failover.</p><div class="tags"><span>Node.js</span><span>HTTP</span></div>
+<div class="btns"><a class="p" href="https://github.com/usmanaslam402/private-ai-gateway">View source on GitHub</a><a href="https://usmanaslam402.github.io/">Portfolio home</a></div></header>
+<div class="gal"><img src="https://usmanaslam402.github.io/images/private-ai-gateway-1.jpg" alt="Private AI Gateway preview 1"><img src="https://usmanaslam402.github.io/images/private-ai-gateway-2.jpg" alt="Private AI Gateway preview 2"></div>
+<main><section><h2>Overview</h2>
+<p>A gateway that sits in front of self-hosted language model servers. Teams call one endpoint with an API key, and the gateway decides which GPU machine handles the request.</p>
+<h2>What it does</h2>
+<ul><li>Checks the API key on every request.</li><li>Limits each key with a token bucket, 60 requests per minute by default, and answers 429 when a key is over.</li><li>Sends a request to the healthy backend serving that model with the fewest requests in flight.</li><li>Retries on the next backend when one fails. After three straight failures a backend is skipped for ten seconds, then tried again.</li><li>Counts requests and prompt size per key, available at <code>/v1/usage</code>.</li></ul>
+<p>Prompts stay inside your network, which is the point of running models privately. The gateway doesn&#x27;t log message content.</p>
+<h2>Run it</h2>
+<pre>npm start
+curl localhost:8080/v1/chat -H &quot;authorization: Bearer dev-key&quot; \
+  -d &#x27;{&quot;model&quot;:&quot;llama-3-8b&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;hello&quot;}]}&#x27;</pre>
+<p>The bundled backends only echo the last message back. To use real models, change the <code>handler</code> functions in <code>src/main.js</code> to call your own inference servers. Set <code>API_KEYS</code> to a comma-separated list for anything beyond a local test.</p>
+<h2>Tests</h2>
+<pre>npm test</pre>
+<p>Node 20 or later, no dependencies. Rate limits and usage counts live in memory, so they reset on restart and aren&#x27;t shared between gateway instances.</p></section>
+<aside><div class="box"><h3>Tests</h3><div class="big">9 passing</div><p style="margin:6px 0 0;font-size:.88rem">Output captured from a real run of the project's test suite.</p></div>
+<div class="box"><h3>Stack</h3><p style="margin:0">Node.js, HTTP</p></div>
+<div class="box"><h3>Status</h3><p style="margin:0;font-size:.9rem">Learning and portfolio project. Not audited and not for production use.</p></div></aside></main>
+<footer>&copy; 2026 Usman Aslam. All rights reserved.</footer></body></html>
