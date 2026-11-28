@@ -1,0 +1,11 @@
+{
+  "name": "private-ai-gateway",
+  "version": "1.0.0",
+  "description": "Gateway for self-hosted language models: API keys, rate limits, load balancing and failover",
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
